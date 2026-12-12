@@ -63,8 +63,40 @@ def decide_and_record(*, release_id: str, gate_result: dict, candidate, baseline
        stage = "production"; override = dict override (nếu có) hoặc None;
        production_version_after = version đang giữ nhãn production SAU khi xử lý xong.
     """
-    # TODO CP4: hoàn thành hàm này.
-    raise NotImplementedError("TODO CP4: decide_and_record")
+    # Validate override TRƯỚC mọi thay đổi: sai thì không register, không ghi audit, không promote.
+    if override is not None:
+        if override.get("name") not in policy.get("allowed_overrides", []):
+            raise ValueError(f"Override '{override.get('name')}' không nằm trong policy.allowed_overrides")
+        for k in ("reason", "ticket"):
+            v = override.get(k)
+            if not isinstance(v, str) or not v.strip():
+                raise ValueError(f"Override cần '{k}' là chuỗi không rỗng")
+
+    entry = registry.register(candidate)
+    decision = gate_result["decision"]
+    if decision == "PASS":
+        action = "promoted"
+    elif override is not None:
+        action = "override-promoted"
+    elif decision == "FAIL":
+        action = "blocked"
+    else:
+        action = "paused"
+    if action in ("promoted", "override-promoted"):
+        reason = f"{action} {release_id}" + (f": {override['reason']} ({override['ticket']})" if override else "")
+        registry.set_label(entry["version"], "production", reason=reason)
+
+    record = {
+        "release_id": release_id, "timestamp": now(), "actor": actor, "stage": "production",
+        "decision": decision, "action": action,
+        "candidate_version": entry["version"], "candidate_digest": candidate.digest,
+        "baseline_version": baseline_entry["version"], "baseline_digest": baseline_entry["digest"],
+        "policy_version": policy["policy_version"], "dataset_version": dataset_version, "evidence": evidence,
+        "override": dict(override) if override is not None else None,
+        "production_version_after": registry.by_label("production")["version"],
+    }
+    append_audit(audit_path, record)
+    return record
 
 
 # ---------------------------------------------------------------------------
