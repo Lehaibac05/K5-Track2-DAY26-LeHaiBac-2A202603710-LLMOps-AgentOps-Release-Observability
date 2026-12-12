@@ -1,0 +1,15 @@
+$ python src/run.py rollback --to-version 2 --reason "Regression sau override" --ticket INC-2601
+Đã rollback: production -> v2 (release rel-05525ea41a)
+wall time: 3.57 s
+$ python src/run.py status
+production -> v2 sha256:0dda4fc18be66a26 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:0dda4fc18be66a26 logix-mini release/bundles/v2.yaml | v2: thêm luật priority P1/P2/P3 theo điều kiện cụ thể, luật escalate, định nghĩa category ngắn và 1 ví dụ (sửa priority_acc yếu nhất ở v1) <- production
+  v3 sha256:9f49cd1395c85d4d logix-mini release/bundles/v3-hotfix.yaml | Tăng độ sáng tạo cho phần summary gửi khách
+
+Audit gần nhất:
+  2026-12-12T14:56:09+00:00 rel-3e6e529940 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T14:56:19+00:00 rel-cce33b5cb2 PASS         promoted           v2 -> production v2
+  2026-12-12T15:18:20+00:00 rel-5eaf30a801 FAIL         blocked            v3 -> production v2
+  2026-12-12T15:18:44+00:00 rel-1536e2b134 FAIL         override-promoted  v3 -> production v3
+  2026-12-12T15:18:53+00:00 rel-05525ea41a ROLLBACK     rolled-back        v2 -> production v2

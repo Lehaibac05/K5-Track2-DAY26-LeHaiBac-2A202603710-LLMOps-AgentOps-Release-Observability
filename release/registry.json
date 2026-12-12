@@ -18,6 +18,15 @@
       "commit_message": "v2: thêm luật priority P1/P2/P3 theo điều kiện cụ thể, luật escalate, định nghĩa category ngắn và 1 ví dụ (sửa priority_acc yếu nhất ở v1)",
       "created_at": "2026-12-12T14:56:09+00:00",
       "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:9f49cd1395c85d4d",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Tăng độ sáng tạo cho phần summary gửi khách",
+      "created_at": "2026-12-12T15:18:20+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T14:56:19+00:00",
       "reason": "promoted rel-cce33b5cb2"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T15:18:43+00:00",
+      "reason": "override-promoted rel-1536e2b134: Sales yêu cầu phát hành gấp trong tối nay (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T15:18:52+00:00",
+      "reason": "rollback: Regression sau override (INC-2601)"
     }
   ]
 }

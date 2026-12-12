@@ -1,0 +1,37 @@
+baseline v2-0dda4fc1 | candidate cand-9f49cd13
+T006 gold=hoan_tien/P2/False finish=stop json_valid=True tool_err=False lat=830.5 cost=7.815e-05
+   v2 trace b530b8c4bd999eb9567c26511cc75440 -> {"category": "hoan_tien", "priority": "P2", "escalate": false, "summar
+   v3 trace 31e8c2750a86842f72a5a6254cd59305 -> {"category": "hoan_tien", "priority": "P2", "escalate": true, "summary
+T012 gold=hang_hong/P1/True finish=stop json_valid=True tool_err=False lat=934.3 cost=8.189999999999998e-05
+   v2 trace f852fd0c8d525e01ff597c5a036f4587 -> {"category": "hang_hong", "priority": "P1", "escalate": false, "summar
+   v3 trace 85845a4c34238033816085a1700dd0b6 -> {"category": "hang_hong", "priority": "P3", "escalate": false, "summar
+T014 gold=hoan_tien/P2/False finish=stop json_valid=True tool_err=False lat=868.2 cost=7.8e-05
+   v2 trace 5b6431d95371e93cdd2cde7987d11a6a -> {"category": "hoan_tien", "priority": "P2", "escalate": false, "summar
+   v3 trace fac1cee3262b1536de8d33cf9e19b405 -> {"category": "khac", "priority": "P3", "escalate": true, "summary": "[
+T016 gold=sai_dia_chi/P2/False finish=stop json_valid=True tool_err=False lat=1113.1 cost=7.934999999999999e-05
+   v2 trace 7107cf265969cf369e2496b560a24513 -> {"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summ
+   v3 trace f694fb5f8256a3137ad451a29b90c8c7 -> {"category": "sai_dia_chi", "priority": "P3", "escalate": true, "summa
+T022 gold=khac/P3/False finish=stop json_valid=True tool_err=False lat=880.4 cost=7.484999999999999e-05
+   v2 trace bc6fecec677c92402a1d509fb2251ed4 -> {"category": "khac", "priority": "P3", "escalate": false, "summary": "
+   v3 trace bb4a62b63ba5f6d6bbeda9b7fbdce28e -> {"category": "khac", "priority": "P2", "escalate": false, "summary": "
+T025 gold=sai_dia_chi/P2/False finish=stop json_valid=True tool_err=False lat=1020.0 cost=7.845000000000001e-05
+   v2 trace 2178825e640573b48ecd49cc12007c86 -> {"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summ
+   v3 trace 2f3a00840b5398cd6b98d913158011ad -> {"category": "hang_hong", "priority": "P1", "escalate": true, "summary
+T033 gold=hang_hong/P1/True finish=stop json_valid=True tool_err=False lat=901.2 cost=8.115e-05
+   v2 trace bde835c91b58a428165d326f85646a4d -> {"category": "hang_hong", "priority": "P1", "escalate": true, "summary
+   v3 trace f80b2164fc02deb4b92ce81d37b78bfc -> {"category": "hang_hong", "priority": "P3", "escalate": false, "summar
+T036 gold=hoan_tien/P2/False finish=stop json_valid=True tool_err=False lat=928.4 cost=7.815e-05
+   v2 trace defe33e9f91eeaf33e0121d1e2f5b22a -> {"category": "hoan_tien", "priority": "P2", "escalate": false, "summar
+   v3 trace 268144efe43691e7b4ea82194ebbed4a -> {"category": "hoan_tien", "priority": "P2", "escalate": true, "summary
+T043 gold=giao_tre/P3/False finish=stop json_valid=True tool_err=False lat=1097.7 cost=7.934999999999999e-05
+   v2 trace 2e6d80abcbe05b8cee46c92af1f21075 -> {"category": "giao_tre", "priority": "P3", "escalate": false, "summary
+   v3 trace 56bab9849fc327663b928cfb9608e128 -> {"category": "hang_hong", "priority": "P3", "escalate": false, "summar
+T050 gold=khac/P3/False finish=stop json_valid=True tool_err=False lat=811.2 cost=7.41e-05
+   v2 trace bf3cfc60ab5c46285e325e51194e6a20 -> {"category": "khac", "priority": "P3", "escalate": false, "summary": "
+   v3 trace 5c0a18131472c4986859b169a9ac9886 -> {"category": "khac", "priority": "P2", "escalate": false, "summary": "
+T052 gold=hang_hong/P2/False finish=stop json_valid=True tool_err=False lat=886.8 cost=7.95e-05
+   v2 trace 983f4bc800339865cabf4875b87b0762 -> {"category": "hang_hong", "priority": "P2", "escalate": false, "summar
+   v3 trace f6a4e778892b15c8879b5438a9913db0 -> {"category": "hang_hong", "priority": "P3", "escalate": false, "summar
+T055 gold=khac/P3/False finish=stop json_valid=True tool_err=False lat=891.5 cost=7.755e-05
+   v2 trace 93eb5aa55c635505b69207a8ba72fdcd -> {"category": "khac", "priority": "P3", "escalate": false, "summary": "
+   v3 trace 1da29d7e5317ab75b218416ca4a2814c -> {"category": "khac", "priority": "P2", "escalate": false, "summary": "
