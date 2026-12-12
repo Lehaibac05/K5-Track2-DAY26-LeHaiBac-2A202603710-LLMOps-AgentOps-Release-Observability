@@ -1,0 +1,14 @@
+$ python src/run.py release --candidate release/bundles/v2.yaml
+baseline : n=20 (chấm 20, coverage 100.0%) | score 66.7% [cat 90.0%, pri 45.0%, esc 65.0%] | json_valid 100.0% | tool_err 0.0% | p95 1057 ms | cost/item $0.000064
+candidate: n=20 (chấm 20, coverage 100.0%) | score 95.0% [cat 95.0%, pri 95.0%, esc 95.0%] | json_valid 100.0% | tool_err 0.0% | p95 1097 ms | cost/item $0.000079
+
+GATE (gate-v1): PASS
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [OK ] score_drop              -0.2833 <= 0.02
+  [OK ] p95_latency_ratio        1.0375 <= 1.3
+  [OK ] cost_ratio               1.2344 <= 2.0
+
+=> PROMOTED | release rel-cce33b5cb2 | candidate v2 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-cce33b5cb2-baseline.json', 'candidate': 'submission/reports/rel-cce33b5cb2-candidate.json', 'gate': 'submission/reports/rel-cce33b5cb2-gate.json'}
+exit=0
